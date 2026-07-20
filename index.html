@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="description"
+    content="Shelby Frazier's portfolio exploring the intersection of technology, political science, national security, and space operations."
+  />
+
+  <title>Shelby Frazier | Technology, Policy & Space</title>
+
+  <style>
+    :root {
+      --background: #050811;
+      --surface: #0d1424;
+      --surface-light: #151e33;
+      --text: #f5f7ff;
+      --muted: #abb5ca;
+      --accent: #8ab0ff;
+      --accent-light: #c4d6ff;
+      --secondary-accent: #a995ff;
+      --border: rgba(255, 255, 255, 0.11);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(
+          circle at 85% 5%,
+          rgba(63, 105, 205, 0.25),
+          transparent 32%
+        ),
+        radial-gradient(
+          circle at 10% 80%,
+          rgba(95, 55, 170, 0.18),
+          transparent 28%
+        ),
+        var(--background);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(90%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .navigation {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 8, 17, 0.84);
+      backdrop-filter: blur(18px);
+    }
+
+    .navigation-content {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .navigation-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .navigation-links a {
+      transition: color 180ms ease;
+    }
+
+    .navigation-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin-bottom: 20px;
+      color: var(--accent-light);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 900px;
+      font-size: clamp(3rem, 8vw, 6.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+    }
+
+    .accent-text {
+      color: var(--accent-light);
+    }
+
+    .hero-tagline {
+      max-width: 720px;
+      margin-top: 28px;
+      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .hero-description {
+      max-width: 720px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-weight: 750;
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .button-primary {
+      color: #061020;
+      background: var(--accent-light);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .profile-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.085),
+          rgba(255, 255, 255, 0.025)
+        );
+      box-shadow: var(--shadow);
+    }
+
+    .profile-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      color: var(--muted);
+      background:
+        radial-gradient(
+          circle at top,
+          rgba(138, 176, 255, 0.28),
+          transparent 55%
+        ),
+        var(--surface);
+      text-align: center;
+    }
+
+    .profile-image span {
+      max-width: 190px;
+      padding: 20px;
+    }
+
+    .quick-facts {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .quick-fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quick-fact:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .quick-fact-label {
+      color: var(--muted);
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2.1rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .panel {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .panel h3 {
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+    }
+
+    .panel p {
+      color: var(--muted);
+    }
+
+    .education-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .degree {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .degree strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent-light);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .skill {
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent-light);
+      background: rgba(138, 176, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .intersection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .intersection-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(138, 176, 255, 0.08),
+          rgba(169, 149, 255, 0.035)
+        );
+    }
+
+    .intersection-card .number {
+      display: block;
+      margin-bottom: 20px;
+      color: var(--secondary-accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .intersection-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .intersection-card p {
+      color: var(--muted);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--surface);
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(138, 176, 255, 0.48);
+    }
+
+    .project-image {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--muted);
+      background:
+        linear-gradient(
+          135deg,
+          rgba(138, 176, 255, 0.19),
+          rgba(85, 49, 149, 0.18)
+        );
+      text-align: center;
+    }
+
+    .project-content {
+      padding: 24px;
+    }
+
+    .project-content h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .project-content p {
+      min-height: 106px;
+      color: var(--muted);
+    }
+
+    .project-technologies {
+      margin-top: 18px;
+      color: var(--accent-light);
+      font-size: 0.9rem;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 18px;
+      margin-top: 22px;
+      font-weight: 750;
+    }
+
+    .project-links a:hover {
+      color: var(--accent-light);
+    }
+
+    .mission-box {
+      padding: 48px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(138, 176, 255, 0.14),
+          rgba(169, 149, 255, 0.07)
+        );
+    }
+
+    .mission-box blockquote {
+      max-width: 900px;
+      font-size: clamp(1.5rem, 4vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+    }
+
+    .mission-box p {
+      max-width: 780px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .contact-box {
+      padding: 48px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(138, 176, 255, 0.14),
+          rgba(255, 255, 255, 0.025)
+        );
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      letter-spacing: -0.045em;
+    }
+
+    .contact-box p {
+      max-width: 680px;
+      margin: 16px auto 0;
+      color: var(--muted);
+    }
+
+    .contact-box .button-group {
+      justify-content: center;
+    }
+
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-layout,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        max-width: 480px;
+      }
+
+      .projects-grid,
+      .intersection-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navigation-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 76px 0;
+      }
+
+      .projects-grid,
+      .intersection-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 76px 0;
+      }
+
+      .contact-box,
+      .mission-box {
+        padding: 34px 24px;
+      }
+
+      .quick-fact {
+        flex-direction: column;
+        gap: 3px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navigation">
+    <div class="container navigation-content">
+      <a class="logo" href="#home">SHELBY FRAZIER</a>
+
+      <ul class="navigation-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#intersection">Focus</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div>
+          <p class="eyebrow">
+            Technology • Political Science • Space
+          </p>
+
+          <h1>
+            Shelby
+            <span class="accent-text">Frazier.</span>
+          </h1>
+
+          <p class="hero-tagline">
+            Bridging technology, policy, and operations to help shape
+            the future of space.
+          </p>
+
+          <p class="hero-description">
+            I am a United States Space Force officer with bachelor's
+            degrees in Computer Information Systems and Political Science.
+            I am passionate about using software, strategic analysis, and
+            interdisciplinary thinking to advance innovation in the space
+            domain.
+          </p>
+
+          <div class="button-group">
+            <a class="button button-primary" href="#projects">
+              Explore My Work
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="https://github.com/fraziershelby999"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="https://www.linkedin.com/in/shelby-frazier-a2198b255"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="profile-image">
+            <span>
+              Add a professional portrait or space-themed image here.
+            </span>
+          </div>
+
+          <div class="quick-facts">
+            <div class="quick-fact">
+              <span class="quick-fact-label">Current role</span>
+              <strong>Second Lieutenant, USSF</strong>
+            </div>
+
+            <div class="quick-fact">
+              <span class="quick-fact-label">Degree one</span>
+              <strong>B.S. Computer Information Systems</strong>
+            </div>
+
+            <div class="quick-fact">
+              <span class="quick-fact-label">Degree two</span>
+              <strong>B.S. Political Science</strong>
+            </div>
+
+            <div class="quick-fact">
+              <span class="quick-fact-label">Primary focus</span>
+              <strong>Technology, Policy & Space</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">About Me</p>
+
+          <h2>
+            Technical capability strengthened by political and strategic
+            understanding.
+          </h2>
+
+          <p>
+            My academic and professional background allows me to approach
+            space challenges from both technical and human perspectives.
+            I am interested not only in what technology can accomplish,
+            but also in how it shapes policy, military strategy,
+            international competition, and national security.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="panel">
+            <h3>My Background</h3>
+
+            <p>
+              I serve as a Second Lieutenant in the United States Space
+              Force and hold two bachelor's degrees. My background combines
+              information systems, software development, political analysis,
+              leadership, and a growing operational understanding of the
+              space domain.
+            </p>
+
+            <div class="education-list">
+              <div class="degree">
+                <strong>
+                  Bachelor of Science in Computer Information Systems
+                </strong>
+
+                Technical problem solving, software, information systems,
+                databases, cybersecurity, and technology management.
+              </div>
+
+              <div class="degree">
+                <strong>
+                  Bachelor of Science in Political Science
+                </strong>
+
+                Government, international affairs, public policy, political
+                institutions, security, and strategic analysis.
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h3>Technical and Strategic Skills</h3>
+
+            <p>
+              I am continuing to expand my capabilities through software
+              projects, operational education, research, and analysis.
+            </p>
+
+            <div class="skills-list">
+              <span class="skill">HTML</span>
+              <span class="skill">CSS</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">Python</span>
+              <span class="skill">SQL</span>
+              <span class="skill">GitHub</span>
+              <span class="skill">Information Systems</span>
+              <span class="skill">Cybersecurity</span>
+              <span class="skill">Data Analysis</span>
+              <span class="skill">Political Analysis</span>
+              <span class="skill">Public Policy</span>
+              <span class="skill">National Security</span>
+              <span class="skill">Space Operations</span>
+              <span class="skill">Strategic Communication</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="intersection">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">My Focus</p>
+
+          <h2>
+            Innovation happens where disciplines intersect.
+          </h2>
+
+          <p>
+            The future of space will not be shaped by technology alone.
+            It will require people who understand technical systems,
+            political institutions, military operations, international
+            competition, and the policy choices connecting them.
+          </p>
+        </div>
+
+        <div class="intersection-grid">
+          <article class="intersection-card">
+            <span class="number">01 — TECHNOLOGY</span>
+
+            <h3>Building Capabilities</h3>
+
+            <p>
+              Developing software, data tools, and technical systems that
+              turn complex information into useful operational insight.
+            </p>
+          </article>
+
+          <article class="intersection-card">
+            <span class="number">02 — POLICY</span>
+
+            <h3>Understanding Consequences</h3>
+
+            <p>
+              Examining how law, governance, diplomacy, institutions, and
+              political decisions influence the development and use of
+              space capabilities.
+            </p>
+          </article>
+
+          <article class="intersection-card">
+            <span class="number">03 — OPERATIONS</span>
+
+            <h3>Advancing the Mission</h3>
+
+            <p>
+              Connecting technical innovation and strategic thought to the
+              real operational requirements of national security and the
+              space domain.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="container">
+        <div class="mission-box">
+          <p class="eyebrow">Personal Mission</p>
+
+          <blockquote>
+            I want to help close the distance between those who build
+            technology, those who shape policy, and those who employ
+            space capabilities.
+          </blockquote>
+
+          <p>
+            My goal is to contribute to a more innovative, strategically
+            informed, and resilient space enterprise by combining technical
+            knowledge with political, operational, and national-security
+            perspectives.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Ideas and Projects</p>
+
+          <h2>
+            Work at the intersection of software, strategy, and space.
+          </h2>
+
+          <p>
+            These cards can eventually contain real software projects,
+            policy analysis, research, visualizations, and writing that
+            demonstrate both sides of your academic background.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-image">
+              Interactive orbital-data visualization
+            </div>
+
+            <div class="project-content">
+              <h3>Orbital Environment Visualizer</h3>
+
+              <p>
+                An interactive application that uses public orbital data
+                to help users explore satellite activity, orbital regions,
+                and the growing complexity of the space environment.
+              </p>
+
+              <div class="project-technologies">
+                JavaScript • APIs • Data Visualization
+              </div>
+
+              <div class="project-links">
+                <a href="#">Coming Soon</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image">
+              Space policy research and analysis
+            </div>
+
+            <div class="project-content">
+              <h3>Space Policy Analysis</h3>
+
+              <p>
+                Research and writing examining space governance,
+                international competition, deterrence, coalition building,
+                and the political implications of emerging technology.
+              </p>
+
+              <div class="project-technologies">
+                Political Science • Policy • Research
+              </div>
+
+              <div class="project-links">
+                <a href="#">Coming Soon</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image">
+              Strategic technology dashboard
+            </div>
+
+            <div class="project-content">
+              <h3>Space Strategy Dashboard</h3>
+
+              <p>
+                A public-data dashboard designed to connect technical
+                developments with geopolitical events, policy decisions,
+                and broader strategic trends in the space domain.
+              </p>
+
+              <div class="project-technologies">
+                Python • Data Analysis • Strategy
+              </div>
+
+              <div class="project-links">
+                <a href="#">Coming Soon</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image">
+              Personal website and digital portfolio
+            </div>
+
+            <div class="project-content">
+              <h3>Personal Portfolio</h3>
+
+              <p>
+                A responsive website designed to communicate my combined
+                background in information systems, political science,
+                military leadership, and space operations.
+              </p>
+
+              <div class="project-technologies">
+                HTML • CSS • JavaScript
+              </div>
+
+              <div class="project-links">
+                <a href="#">Live Demo</a>
+
+                <a
+                  href="https://github.com/fraziershelby999"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image">
+              Interactive strategic scenario
+            </div>
+
+            <div class="project-content">
+              <h3>Space Crisis Simulator</h3>
+
+              <p>
+                A future educational simulation exploring how technical
+                failures, political signaling, alliance commitments, and
+                incomplete information can influence decision-making.
+              </p>
+
+              <div class="project-technologies">
+                JavaScript • Policy • Scenario Design
+              </div>
+
+              <div class="project-links">
+                <a href="#">Coming Soon</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image">
+              Articles, essays, and technical explainers
+            </div>
+
+            <div class="project-content">
+              <h3>Writing and Research</h3>
+
+              <p>
+                Articles that translate complex technical and political
+                issues for audiences interested in space, national
+                security, technology, and international affairs.
+              </p>
+
+              <div class="project-technologies">
+                Research • Communication • Analysis
+              </div>
+
+              <div class="project-links">
+                <a href="#">Coming Soon</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <p class="eyebrow">Contact</p>
+
+          <h2>Let's connect.</h2>
+
+          <p>
+            Connect with me to discuss software development, political
+            science, space operations, emerging technology, national
+            security, and interdisciplinary innovation.
+          </p>
+
+          <div class="button-group">
+            <a
+              class="button button-primary"
+              href="mailto:fraziershelby999@gmail.com"
+            >
+              Email Me
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="https://www.linkedin.com/in/shelby-frazier-a2198b255"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="https://github.com/fraziershelby999"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="year"></span> Shelby Frazier.
+        Technology, political science, and space.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const yearElement = document.getElementById("year");
+    yearElement.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
